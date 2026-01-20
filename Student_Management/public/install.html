@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation Guide - Student Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .step {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 5px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2em;
+        }
+
+        .step h2 {
+            display: inline-block;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .step-content {
+            margin-left: 55px;
+            margin-top: 10px;
+        }
+
+        .step-content ul {
+            list-style-position: inside;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .step-content li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+
+        .success-box {
+            background: #d4edda;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+
+        .error-box {
+            background: #f8d7da;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+
+        .checklist {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #007bff;
+        }
+
+        .checklist input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checklist label {
+            cursor: pointer;
+            display: block;
+            padding: 8px 0;
+            color: #333;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-external {
+            background: #17a2b8;
+            color: white;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .btn-external:hover {
+            background: #138496;
+        }
+
+        .table-urls {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+
+        .table-urls th,
+        .table-urls td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table-urls th {
+            background: #667eea;
+            color: white;
+        }
+
+        .table-urls tr:hover {
+            background: #f5f5f5;
+        }
+
+        .footer {
+            background: #f9f9f9;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #ddd;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .step {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Installation Guide</h1>
+            <p>Student Management System - Get Started in 5 Minutes</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Step 1 -->
+            <div class="step">
+                <h2><span class="step-number">1</span>Download & Install XAMPP</h2>
+                <div class="step-content">
+                    <p><strong>What is XAMPP?</strong> It's a free software package that includes:</p>
+                    <ul>
+                        <li><strong>Apache</strong> - Web server (displays your website)</li>
+                        <li><strong>MySQL</strong> - Database (stores your data)</li>
+                        <li><strong>PHP</strong> - Programming language (runs your code)</li>
+                    </ul>
+                    
+                    <p style="margin-top: 15px;"><strong>Installation Steps:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Visit: <a href="https://www.apachefriends.org/" target="_blank" class="btn btn-external">XAMPP Download</a></li>
+                        <li>Click "Download" for Windows</li>
+                        <li>Run the installer file</li>
+                        <li>When asked to select components:
+                            <div class="code-block">✓ Apache<br>✓ MySQL<br>✓ PHP<br>(Keep these checked)</div>
+                        </li>
+                        <li>Install to default location: <code>C:\xampp</code></li>
+                        <li>Click "Finish"</li>
+                    </ol>
+
+                    <div class="highlight">
+                        <strong>⏱️ Estimated time: 2 minutes</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step">
+                <h2><span class="step-number">2</span>Copy Project Files</h2>
+                <div class="step-content">
+                    <p><strong>Where to copy the files:</strong></p>
+                    <div class="code-block">C:\xampp\htdocs\</div>
+                    
+                    <p style="margin-top: 15px;"><strong>How to do it:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Open Windows File Explorer</li>
+                        <li>Navigate to: <code>C:\xampp\htdocs\</code></li>
+                        <li>Paste the "Student_Management" folder here</li>
+                        <li>Result should be: <code>C:\xampp\htdocs\Student_Management\</code></li>
+                    </ol>
+
+                    <p style="margin-top: 15px;"><strong>Verify:</strong></p>
+                    <ul>
+                        <li>✓ You see "public" folder</li>
+                        <li>✓ You see "src" folder</li>
+                        <li>✓ You see "config.php" file</li>
+                        <li>✓ You see "database.sql" file</li>
+                    </ul>
+
+                    <div class="highlight">
+                        <strong>⏱️ Estimated time: 30 seconds</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step">
+                <h2><span class="step-number">3</span>Start Services</h2>
+                <div class="step-content">
+                    <p><strong>Start XAMPP Control Panel:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Click Windows Start menu</li>
+                        <li>Search for: "XAMPP Control Panel"</li>
+                        <li>Open it</li>
+                    </ol>
+
+                    <p style="margin-top: 15px;"><strong>You should see:</strong></p>
+                    <div class="code-block">Module    Status       Actions<br>Apache    [Stopped]    [Start] [Stop]<br>MySQL     [Stopped]    [Start] [Stop]</div>
+
+                    <p style="margin-top: 15px;"><strong>Start the services:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Click "Start" button next to Apache</li>
+                        <li>Wait 3 seconds...</li>
+                        <li>Click "Start" button next to MySQL</li>
+                        <li>Wait until both show "Running" (green lights)</li>
+                    </ol>
+
+                    <div class="success-box">
+                        <strong>✓ Keep XAMPP Control Panel open!</strong> You'll need it every time you use the system.
+                    </div>
+
+                    <div class="highlight">
+                        <strong>⏱️ Estimated time: 1 minute</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step">
+                <h2><span class="step-number">4</span>Create Database</h2>
+                <div class="step-content">
+                    <p><strong>Open phpMyAdmin:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Open your web browser</li>
+                        <li>Go to: <code>http://localhost/phpmyadmin/</code></li>
+                        <li>You should see a colorful interface</li>
+                    </ol>
+
+                    <p style="margin-top: 15px;"><strong>Create new database:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Look at the top menu</li>
+                        <li>Click "New" or the "+" button</li>
+                        <li>In the text field, type: <code>student_management</code></li>
+                        <li>Click "Create"</li>
+                    </ol>
+
+                    <div class="success-box">
+                        <strong>✓ Success:</strong> You should see "Database student_management has been created"
+                    </div>
+
+                    <div class="highlight">
+                        <strong>⏱️ Estimated time: 1 minute</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="step">
+                <h2><span class="step-number">5</span>Import Database Tables</h2>
+                <div class="step-content">
+                    <p><strong>Import the SQL file:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>In phpMyAdmin, click on <code>student_management</code> in the left sidebar</li>
+                        <li>Click the "Import" tab at the top</li>
+                        <li>Click "Choose File" button</li>
+                        <li>Navigate to: <code>C:\xampp\htdocs\Student_Management\database.sql</code></li>
+                        <li>Select it and click "Open"</li>
+                        <li>Scroll down and click the blue "Import" button</li>
+                        <li>Wait for completion (usually 5-10 seconds)</li>
+                    </ol>
+
+                    <div class="success-box">
+                        <strong>✓ Success:</strong> You should see "Import has been successfully finished"
+                    </div>
+
+                    <p style="margin-top: 15px;"><strong>Verify the tables:</strong></p>
+                    <ul>
+                        <li>✓ Click on <code>student_management</code> in left sidebar</li>
+                        <li>✓ You should see these 6 tables:
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>users</li>
+                                <li>students</li>
+                                <li>courses</li>
+                                <li>enrollments</li>
+                                <li>grades</li>
+                                <li>attendance</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <div class="highlight">
+                        <strong>⏱️ Estimated time: 2 minutes</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="step">
+                <h2><span class="step-number">6</span>Test Everything</h2>
+                <div class="step-content">
+                    <p><strong>Run the diagnostic test:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Open your browser</li>
+                        <li>Go to: <code>http://localhost/Student_Management/test.php</code></li>
+                        <li>Look for these checkmarks:
+                            <div style="margin: 10px 0; padding: 10px; background: #e8f5e9; border-radius: 3px;">
+                                ✓ PHP Version<br>
+                                ✓ MySQL Connection<br>
+                                ✓ Database Found<br>
+                                ✓ All 6 Tables<br>
+                                ✓ Session Status
+                            </div>
+                        </li>
+                    </ol>
+
+                    <div class="success-box">
+                        <strong>✓ All green checkmarks?</strong> You're ready to go!
+                    </div>
+
+                    <div class="error-box" style="margin-top: 15px;">
+                        <strong>✗ Red X marks?</strong> Read the error message and:
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Make sure MySQL is running (green in XAMPP Control Panel)</li>
+                            <li>Re-import the database.sql file</li>
+                            <li>Restart Apache and MySQL</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight">
+                        <strong>⏱️ Estimated time: 1 minute</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="step">
+                <h2><span class="step-number">7</span>Login & Start Using!</h2>
+                <div class="step-content">
+                    <p><strong>Access the application:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Go to: <code>http://localhost/Student_Management/public/index.html</code></li>
+                        <li>Click "Login" button</li>
+                        <li>Enter these credentials:
+                            <div style="margin: 10px 0; padding: 10px; background: #f3e5f5; border-radius: 3px; font-family: monospace;">
+                                Username: <strong>admin</strong><br>
+                                Password: <strong>admin123</strong>
+                            </div>
+                        </li>
+                        <li>Click "Login"</li>
+                    </ol>
+
+                    <div class="success-box">
+                        <strong>🎉 You're in!</strong> Welcome to your Student Management System!
+                    </div>
+
+                    <p style="margin-top: 15px;"><strong>What you can do now:</strong></p>
+                    <ul>
+                        <li>✓ View the dashboard</li>
+                        <li>✓ Add new students</li>
+                        <li>✓ Add new courses</li>
+                        <li>✓ Manage enrollments</li>
+                        <li>✓ Edit and delete records</li>
+                    </ul>
+
+                    <div class="highlight">
+                        <strong>⏱️ Estimated time: 30 seconds</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Reference -->
+            <div class="step">
+                <h2><span class="step-number">✓</span>Quick Reference</h2>
+                <div class="step-content">
+                    <p><strong>Every Time You Want to Use the System:</strong></p>
+                    <div class="checklist">
+                        <label><input type="checkbox"> Open XAMPP Control Panel</label>
+                        <label><input type="checkbox"> Start Apache (click Start)</label>
+                        <label><input type="checkbox"> Start MySQL (click Start)</label>
+                        <label><input type="checkbox"> Wait for both to show "Running"</label>
+                        <label><input type="checkbox"> Go to http://localhost/Student_Management/public/index.html</label>
+                        <label><input type="checkbox"> Login with admin/admin123</label>
+                        <label><input type="checkbox"> Use the system!</label>
+                    </div>
+
+                    <p style="margin-top: 20px;"><strong>Important URLs:</strong></p>
+                    <table class="table-urls">
+                        <thead>
+                            <tr>
+                                <th>What</th>
+                                <th>URL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Home Page</td>
+                                <td><code>http://localhost/Student_Management/public/index.html</code></td>
+                            </tr>
+                            <tr>
+                                <td>Login</td>
+                                <td><code>http://localhost/Student_Management/src/login.php</code></td>
+                            </tr>
+                            <tr>
+                                <td>Register</td>
+                                <td><code>http://localhost/Student_Management/src/register.php</code></td>
+                            </tr>
+                            <tr>
+                                <td>Test System</td>
+                                <td><code>http://localhost/Student_Management/test.php</code></td>
+                            </tr>
+                            <tr>
+                                <td>Manage Database</td>
+                                <td><code>http://localhost/phpmyadmin/</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Troubleshooting -->
+            <div class="step">
+                <h2><span class="step-number">🔧</span>Troubleshooting</h2>
+                <div class="step-content">
+                    <p><strong>Problem: "Connection refused" or Cannot connect</strong></p>
+                    <div style="padding: 10px; background: #fff3cd; border-radius: 3px; margin: 10px 0;">
+                        Make sure both Apache AND MySQL are running (green) in XAMPP Control Panel
+                    </div>
+
+                    <p style="margin-top: 15px;"><strong>Problem: "Table doesn't exist" error</strong></p>
+                    <div style="padding: 10px; background: #fff3cd; border-radius: 3px; margin: 10px 0;">
+                        Import the database.sql file again using phpMyAdmin
+                    </div>
+
+                    <p style="margin-top: 15px;"><strong>Problem: Blank page</strong></p>
+                    <div style="padding: 10px; background: #fff3cd; border-radius: 3px; margin: 10px 0;">
+                        Go to http://localhost/Student_Management/test.php and read the errors
+                    </div>
+
+                    <p style="margin-top: 15px;"><strong>Problem: Cannot access http://localhost</strong></p>
+                    <div style="padding: 10px; background: #fff3cd; border-radius: 3px; margin: 10px 0;">
+                        Make sure Apache is running in XAMPP Control Panel
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Step -->
+            <div class="step" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));">
+                <h2><span class="step-number">✨</span>You're All Set!</h2>
+                <div class="step-content">
+                    <p style="text-align: center; font-size: 1.1em; color: #667eea; font-weight: bold; margin: 20px 0;">
+                        Congratulations! Your Student Management System is ready to use!
+                    </p>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="window.location.href='http://localhost/Student_Management/public/index.html'">
+                            Go to Home Page
+                        </button>
+                        <button class="btn btn-success" onclick="window.location.href='http://localhost/phpmyadmin/'">
+                            Open Database
+                        </button>
+                    </div>
+
+                    <p style="text-align: center; margin-top: 20px; color: #666;">
+                        Now you can add students, courses, and manage your data!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Student Management System - Installation Guide</p>
+            <p>If you need help, run the test at: http://localhost/Student_Management/test.php</p>
+        </div>
+    </div>
+
+    <script>
+        // Update progress bar as user scrolls
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('progressFill').style.width = scrollPercent + '%';
+        });
+
+        // Initialize checkboxes
+        document.querySelectorAll('.checklist input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    this.parentElement.style.opacity = '0.6';
+                    this.parentElement.style.textDecoration = 'line-through';
+                } else {
+                    this.parentElement.style.opacity = '1';
+                    this.parentElement.style.textDecoration = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
